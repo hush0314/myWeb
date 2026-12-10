@@ -1,16 +1,294 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>順益租賃股份有限公司｜首頁</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>順益租賃股份有限公司｜首頁</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 針對選車篩選與方案卡片的補充樣式（不影響原本 style.css） */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin: 1.5rem 0 2rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #0f4c81;
+      border-color: #0f4c81;
+      color: #fff;
+    }
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .plan-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 0.75rem;
+    }
+    .plan-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0.9rem 0 1.25rem;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+    .plan-specs li {
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .plan-specs li:last-child {
+      border-bottom: none;
+    }
+    .plan-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+    }
+    .plan-footer .button {
+      display: block;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .step-num {
+      display: inline-block;
+      font-weight: 700;
+      color: #0f4c81;
+      margin-bottom: 0.4rem;
+    }
+    .faq-list {
+      max-width: 820px;
+      margin: 1.5rem auto 0;
+      text-align: left;
+    }
+    .faq-list details {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+    .faq-list summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .faq-list p {
+      margin: 0.65rem 0 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">順</span><span>順益租賃股份有限公司<small>SHUNG YE LEASING CO., LTD.</small></span></a>
-<nav><a class="active" href="index.html">首頁</a><a href="about.html">公司介紹</a><a href="contact.html">與我聯絡</a></nav></header>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">順</span>
+    <span>順益租賃股份有限公司<small>SHUNG YE LEASING CO., LTD.</small></span>
+  </a>
+  <nav>
+    <a class="active" href="index.html">首頁</a>
+    <a href="about.html">公司介紹</a>
+    <a href="contact.html">與我聯絡</a>
+  </nav>
+</header>
+
 <main>
-<section class="hero"><div class="hero-copy"><p class="eyebrow">SHUNG YE LEASING</p><h1>值得信賴的車輛租賃夥伴</h1><p>依照您的營運需求，提供合適的車輛租賃規劃與專業服務。</p><a class="button" href="contact.html">立即洽詢</a></div><div class="hero-art"><div class="road"></div><div class="truck">🚚</div><div class="car">🚙</div><div class="city">台灣・專業車輛租賃</div></div></section>
-<section class="section"><div class="section-heading"><p class="eyebrow">OUR SERVICES</p><h2>選擇適合您的租賃方案</h2><p>彈性規劃，讓每一次用車需求都更簡單。</p></div>
-<div class="cards"><article class="card"><div class="icon">🚛</div><h3>商用車租賃</h3><p>依照工作型態與載運需求，洽詢合適的商用車輛方案。</p></article><article class="card"><div class="icon">🚗</div><h3>乘用車租賃</h3><p>提供日常代步與企業用車需求的租賃諮詢。</p></article><article class="card"><div class="icon">🤝</div><h3>專人服務</h3><p>由服務人員了解您的需求，協助規劃租賃方式。</p></article></div></section>
-<section class="cta"><div><h2>正在尋找合適的車輛租賃方案？</h2><p>歡迎留下聯絡資料，我們將與您聯繫。</p></div><a class="button light" href="contact.html">聯絡我們</a></section>
-</main><footer>© 順益租賃股份有限公司 SHUNG YE LEASING CO., LTD.</footer>
-</body></html>
+  <!-- 首屏主視覺 -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">SHUNG YE LEASING</p>
+      <h1>彈性選車・值得信賴的車輛租賃夥伴</h1>
+      <p>無論企業長租、商用載運或日常代步，依您的用車週期與預算提供客製化租賃規劃。</p>
+      <a class="button" href="#vehicle-search">瀏覽推薦車款</a>
+    </div>
+    <div class="hero-art">
+      <div class="road"></div>
+      <div class="truck">🚚</div>
+      <div class="car">🚙</div>
+      <div class="city">台灣・專業車輛租賃</div>
+    </div>
+  </section>
+
+  <!-- 類訂閱選車列表區（含即時篩選） -->
+  <section class="section" id="vehicle-search">
+    <div class="section-heading">
+      <p class="eyebrow">VEHICLE PLANS</p>
+      <h2>依需求挑選合適車型與方案</h2>
+      <p>點選下方車型分類快速篩選，實際車況與月租方案可由專人為您報價。</p>
+    </div>
+
+    <div class="filter-tabs" role="tablist" aria-label="車型分類篩選">
+      <button class="filter-btn active" type="button" data-filter="all">全部方案</button>
+      <button class="filter-btn" type="button" data-filter="suv">休旅車系</button>
+      <button class="filter-btn" type="button" data-filter="passenger">乘用代步</button>
+      <button class="filter-btn" type="button" data-filter="commercial">商用載運</button>
+    </div>
+
+    <div class="cards" id="plan-cards">
+      <article class="card plan-card" data-category="suv">
+        <div>
+          <span class="plan-badge">休旅推薦・空間機能</span>
+          <div class="icon">🚙</div>
+          <h3>Outlander 家庭與主管休旅方案</h3>
+          <p>寬敞座艙與靈活後廂空間，兼顧企業主管公務出行與家庭長途移動需求。</p>
+          <ul class="plan-specs">
+            <li><strong>適用情境：</strong>主管配車、跨縣市出差、家庭休閒</li>
+            <li><strong>租期彈性：</strong>支援短期專案或中長期企業租賃</li>
+            <li><strong>服務內容：</strong>專人規劃保養與用車諮詢</li>
+          </ul>
+        </div>
+        <div class="plan-footer">
+          <a class="button" href="contact.html?plan=Outlander休旅方案">立即預約洽詢</a>
+        </div>
+      </article>
+
+      <article class="card plan-card" data-category="passenger">
+        <div>
+          <span class="plan-badge">都會通勤・靈活好開</span>
+          <div class="icon">🚗</div>
+          <h3>乘用車彈性代步方案</h3>
+          <p>適合業務外勤、日常通勤或專案期間銜接用車，降低一次性購車與折舊壓力。</p>
+          <ul class="plan-specs">
+            <li><strong>適用情境：</strong>業務外勤、個人代步、企業公務</li>
+            <li><strong>租期彈性：</strong>可依實際用車月份彈性評估</li>
+            <li><strong>服務內容：</strong>一對一窗口協助方案試算</li>
+          </ul>
+        </div>
+        <div class="plan-footer">
+          <a class="button" href="contact.html?plan=乘用車彈性代步方案">立即預約洽詢</a>
+        </div>
+      </article>
+
+      <article class="card plan-card" data-category="commercial">
+        <div>
+          <span class="plan-badge">頭家首選・載運效率</span>
+          <div class="icon">🚚</div>
+          <h3>商用車與車隊營運方案</h3>
+          <p>針對物流配送、工程載運與公司車隊需求，協助企業穩定調度並控管營運支出。</p>
+          <ul class="plan-specs">
+            <li><strong>適用情境：</strong>貨物配送、工程巡檢、多台車隊</li>
+            <li><strong>租期彈性：</strong>支援單台洽詢或企業多台規劃</li>
+            <li><strong>服務內容：</strong>專員依載重與路線建議車型</li>
+          </ul>
+        </div>
+        <div class="plan-footer">
+          <a class="button" href="contact.html?plan=商用車營運方案">立即預約洽詢</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 租賃三步驟 -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>簡單 3 步驟啟動您的用車計畫</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <span class="step-num">STEP 01</span>
+        <h3>挑選車型與需求</h3>
+        <p>瀏覽適合的車型類別，確認預計用車日期、租期與使用人數或載運需求。</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">STEP 02</span>
+        <h3>線上留下聯絡資訊</h3>
+        <p>點擊預約按鈕填寫聯絡表單，由順益租賃服務人員與您核對細節與報價。</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">STEP 03</span>
+        <h3>確認方案輕鬆交車</h3>
+        <p>完成合約與相關手續確認後，依約定時間與地點交車啟用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">FAQ</p>
+      <h2>租賃常見問題</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>企業長租與一般短期用車都可以洽詢嗎？</summary>
+        <p>可以，無論是公司行號長期用車規劃、多台商用車調度，或個人／專案階段性用車，皆可透過「與我聯絡」留下需求由專人為您評估。</p>
+      </details>
+      <details>
+        <summary>如何取得實際月租報價與可交車時間？</summary>
+        <p>因不同車型、租期長短與里程需求會影響方案內容，歡迎在聯絡頁面註明期望車款與預計租期，我們將盡快提供專屬報價。</p>
+      </details>
+      <details>
+        <summary>如果不確定該選哪一款車怎麼辦？</summary>
+        <p>只要告訴我們您的主要用途（如市區通勤、主管接送或載貨需求）與預算範圍，服務人員會協助推薦合適車型。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 底部行動呼籲 -->
+  <section class="cta">
+    <div>
+      <h2>正在尋找合適的車輛租賃方案？</h2>
+      <p>歡迎留下聯絡資料，由順益租賃專人為您規劃。</p>
+    </div>
+    <a class="button light" href="contact.html">聯絡我們</a>
+  </section>
+</main>
+
+<footer>© 順益租賃股份有限公司 SHUNG YE LEASING CO., LTD.</footer>
+
+<script>
+  // 車型分類按鈕篩選互動
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const planCards = document.querySelectorAll("#plan-cards .plan-card");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const target = btn.dataset.filter;
+      planCards.forEach((card) => {
+        if (target === "all" || card.dataset.category === target) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
