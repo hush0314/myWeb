@@ -6,7 +6,7 @@
   <title>順益租賃股份有限公司｜首頁</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* 針對選車篩選與方案卡片的補充樣式（不影響原本 style.css） */
+    /* 選車篩選、比較表與方案卡片樣式 */
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -54,7 +54,7 @@
       color: #475569;
     }
     .plan-specs li {
-      padding: 0.3rem 0;
+      padding: 0.35rem 0;
       border-bottom: 1px dashed #e2e8f0;
     }
     .plan-specs li:last-child {
@@ -69,6 +69,35 @@
       text-align: center;
       width: 100%;
       box-sizing: border-box;
+    }
+    .compare-wrap {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .compare-table th.highlight-col,
+    .compare-table td.highlight-col {
+      background: #f0f9ff;
     }
     .steps-grid {
       display: grid;
@@ -141,7 +170,7 @@
     </div>
   </section>
 
-  <!-- 類訂閱選車列表區（含即時篩選） -->
+  <!-- 類選車列表區（含即時篩選） -->
   <section class="section" id="vehicle-search">
     <div class="section-heading">
       <p class="eyebrow">VEHICLE PLANS</p>
@@ -210,6 +239,48 @@
     </div>
   </section>
 
+  <!-- 長租 vs. 購車比較區塊 -->
+  <section class="section" id="lease-compare">
+    <div class="section-heading">
+      <p class="eyebrow">WHY LEASING</p>
+      <h2>車輛長租與自行購車差異比較</h2>
+      <p>協助企業與用車人比較資金配置、行政作業與用車彈性，選擇更貼合需求的模式。</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th class="highlight-col">順益租賃方案（彈性／長租）</th>
+            <th>自行購車</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>初期資金運用</strong></td>
+            <td class="highlight-col">免一次性投入大筆購車資金，保留營運現金流</td>
+            <td>需準備購車頭期款或全額資金與相關稅費</td>
+          </tr>
+          <tr>
+            <td><strong>帳務與費用結構</strong></td>
+            <td class="highlight-col">月租費用明確好編列，方便企業預算控管</td>
+            <td>需分散列帳折舊、保險、牌照與維修等零散支出</td>
+          </tr>
+          <tr>
+            <td><strong>車輛維運與行政</strong></td>
+            <td class="highlight-col">可依方案搭配保養、驗車與行政窗口協助，省心省力</td>
+            <td>需自行追蹤定期保養、驗車、保險續保與事故處理</td>
+          </tr>
+          <tr>
+            <td><strong>期滿與車況彈性</strong></td>
+            <td class="highlight-col">合約期滿可依需求續租、換車或討論處理方式，免自行處理二手車</td>
+            <td>需自行承擔車況折舊與未來二手車轉手風險</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- 租賃三步驟 -->
   <section class="section">
     <div class="section-heading">
@@ -253,6 +324,10 @@
       <details>
         <summary>如果不確定該選哪一款車怎麼辦？</summary>
         <p>只要告訴我們您的主要用途（如市區通勤、主管接送或載貨需求）與預算範圍，服務人員會協助推薦合適車型。</p>
+      </details>
+      <details>
+        <summary>用車期間遇到保養或車輛問題該怎麼聯繫？</summary>
+        <p>可透過服務窗口或聯絡表單與我們聯繫，由專人協助安排後續檢修與服務事宜，實際支援方式依合約條款為準。</p>
       </details>
     </div>
   </section>
