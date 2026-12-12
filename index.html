@@ -6,7 +6,7 @@
   <title>順益租賃股份有限公司｜首頁</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* 選車篩選、比較表與方案卡片樣式 */
+    /* 選車篩選、中古車卡片與比較表樣式 */
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -30,7 +30,8 @@
       border-color: #0f4c81;
       color: #fff;
     }
-    .plan-card {
+    .plan-card,
+    .used-car-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -45,6 +46,42 @@
       background: #e0f2fe;
       color: #0369a1;
       margin-bottom: 0.75rem;
+    }
+    .used-thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 0.85rem;
+    }
+    .used-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin: 0.5rem 0 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .used-mileage {
+      font-size: 0.92rem;
+      color: #334155;
+      font-weight: 600;
+    }
+    .used-price {
+      font-size: 1.05rem;
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    .used-desc {
+      margin: 0 0 1rem;
+      font-size: 0.93rem;
+      color: #475569;
+      line-height: 1.55;
     }
     .plan-specs {
       list-style: none;
@@ -148,6 +185,7 @@
   </a>
   <nav>
     <a class="active" href="index.html">首頁</a>
+    <a href="#used-cars">中古車專區</a>
     <a href="about.html">公司介紹</a>
     <a href="contact.html">與我聯絡</a>
   </nav>
@@ -159,8 +197,11 @@
     <div class="hero-copy">
       <p class="eyebrow">SHUNG YE LEASING</p>
       <h1>彈性選車・值得信賴的車輛租賃夥伴</h1>
-      <p>無論企業長租、商用載運或日常代步，依您的用車週期與預算提供客製化租賃規劃。</p>
-      <a class="button" href="#vehicle-search">瀏覽推薦車款</a>
+      <p>無論企業長租、商用載運、日常代步或嚴選中古車，依您的用車需求提供合適規劃。</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a class="button" href="#vehicle-search">瀏覽租賃方案</a>
+        <a class="button light" href="#used-cars">查看中古車源</a>
+      </div>
     </div>
     <div class="hero-art">
       <div class="road"></div>
@@ -170,7 +211,7 @@
     </div>
   </section>
 
-  <!-- 類選車列表區（含即時篩選） -->
+  <!-- 租賃方案列表區（含即時篩選） -->
   <section class="section" id="vehicle-search">
     <div class="section-heading">
       <p class="eyebrow">VEHICLE PLANS</p>
@@ -239,6 +280,16 @@
     </div>
   </section>
 
+  <!-- 新增：中古車專區（照片、公里數、價格、車輛介紹；先以玩具車示意，未來可接後台） -->
+  <section class="section" id="used-cars">
+    <div class="section-heading">
+      <p class="eyebrow">USED VEHICLES</p>
+      <h2>精選中古車專區</h2>
+      <p>提供車輛照片、里程數、參考價格與車況介紹，未來可串接後台自行新增或更新車源。</p>
+    </div>
+    <div class="cards" id="used-car-list"></div>
+  </section>
+
   <!-- 長租 vs. 購車比較區塊 -->
   <section class="section" id="lease-compare">
     <div class="section-heading">
@@ -291,79 +342,3 @@
       <div class="step-item">
         <span class="step-num">STEP 01</span>
         <h3>挑選車型與需求</h3>
-        <p>瀏覽適合的車型類別，確認預計用車日期、租期與使用人數或載運需求。</p>
-      </div>
-      <div class="step-item">
-        <span class="step-num">STEP 02</span>
-        <h3>線上留下聯絡資訊</h3>
-        <p>點擊預約按鈕填寫聯絡表單，由順益租賃服務人員與您核對細節與報價。</p>
-      </div>
-      <div class="step-item">
-        <span class="step-num">STEP 03</span>
-        <h3>確認方案輕鬆交車</h3>
-        <p>完成合約與相關手續確認後，依約定時間與地點交車啟用。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 常見問題 -->
-  <section class="section">
-    <div class="section-heading">
-      <p class="eyebrow">FAQ</p>
-      <h2>租賃常見問題</h2>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary>企業長租與一般短期用車都可以洽詢嗎？</summary>
-        <p>可以，無論是公司行號長期用車規劃、多台商用車調度，或個人／專案階段性用車，皆可透過「與我聯絡」留下需求由專人為您評估。</p>
-      </details>
-      <details>
-        <summary>如何取得實際月租報價與可交車時間？</summary>
-        <p>因不同車型、租期長短與里程需求會影響方案內容，歡迎在聯絡頁面註明期望車款與預計租期，我們將盡快提供專屬報價。</p>
-      </details>
-      <details>
-        <summary>如果不確定該選哪一款車怎麼辦？</summary>
-        <p>只要告訴我們您的主要用途（如市區通勤、主管接送或載貨需求）與預算範圍，服務人員會協助推薦合適車型。</p>
-      </details>
-      <details>
-        <summary>用車期間遇到保養或車輛問題該怎麼聯繫？</summary>
-        <p>可透過服務窗口或聯絡表單與我們聯繫，由專人協助安排後續檢修與服務事宜，實際支援方式依合約條款為準。</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- 底部行動呼籲 -->
-  <section class="cta">
-    <div>
-      <h2>正在尋找合適的車輛租賃方案？</h2>
-      <p>歡迎留下聯絡資料，由順益租賃專人為您規劃。</p>
-    </div>
-    <a class="button light" href="contact.html">聯絡我們</a>
-  </section>
-</main>
-
-<footer>© 順益租賃股份有限公司 SHUNG YE LEASING CO., LTD.</footer>
-
-<script>
-  // 車型分類按鈕篩選互動
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const planCards = document.querySelectorAll("#plan-cards .plan-card");
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const target = btn.dataset.filter;
-      planCards.forEach((card) => {
-        if (target === "all" || card.dataset.category === target) {
-          card.style.display = "flex";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    });
-  });
-</script>
-</body>
-</html>
