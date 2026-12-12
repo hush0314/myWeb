@@ -1,0 +1,26 @@
+[
+  {
+    "badge": "精選車源 #01",
+    "title": "玩具休旅示意車款 A",
+    "mileageKm": 32500,
+    "priceText": "NT$ 588,000",
+    "description": "示意說明：車室空間方正、視野良好，適合家庭日常代步與週末出遊；未來可在 cars.json 直接新增下一台車。",
+    "photo": ""
+  },
+  {
+    "badge": "精選車源 #02",
+    "title": "玩具都會轎車示意款 B",
+    "mileageKm": 18900,
+    "priceText": "NT$ 468,000",
+    "description": "示意說明：里程數低、市區停車靈活，適合通勤族或首購代步需求。",
+    "photo": ""
+  },
+  {
+    "badge": "精選車源 #03",
+    "title": "玩具商用貨車示意款 C",
+    "mileageKm": 45200,
+    "priceText": "NT$ 420,000",
+    "description": "示意說明：載物平台實用、結構扎實，適合創業頭家與小型配送需求。",
+    "photo": ""
+  }
+]
