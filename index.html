@@ -280,12 +280,12 @@
     </div>
   </section>
 
-  <!-- 新增：中古車專區（照片、公里數、價格、車輛介紹；先以玩具車示意，未來可接後台） -->
+  <!-- 中古車專區：直接從 cars.json 讀取資料 -->
   <section class="section" id="used-cars">
     <div class="section-heading">
       <p class="eyebrow">USED VEHICLES</p>
       <h2>精選中古車專區</h2>
-      <p>提供車輛照片、里程數、參考價格與車況介紹，未來可串接後台自行新增或更新車源。</p>
+      <p>提供車輛照片、里程數、參考價格與車況介紹，新增或修改只要更新 <code>cars.json</code> 即可。</p>
     </div>
     <div class="cards" id="used-car-list"></div>
   </section>
@@ -342,3 +342,155 @@
       <div class="step-item">
         <span class="step-num">STEP 01</span>
         <h3>挑選車型與需求</h3>
+        <p>瀏覽適合的車型類別或中古車源，確認預計用車日期、租期或賞車需求。</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">STEP 02</span>
+        <h3>線上留下聯絡資訊</h3>
+        <p>點擊預約按鈕填寫聯絡表單，由順益租賃服務人員與您核對細節與報價。</p>
+      </div>
+      <div class="step-item">
+        <span class="step-num">STEP 03</span>
+        <h3>確認方案輕鬆交車</h3>
+        <p>完成合約與相關手續確認後，依約定時間與地點賞車或交車啟用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section">
+    <div class="section-heading">
+      <p class="eyebrow">FAQ</p>
+      <h2>租賃與中古車常見問題</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>企業長租與一般短期用車都可以洽詢嗎？</summary>
+        <p>可以，無論是公司行號長期用車規劃、多台商用車調度，或個人／專案階段性用車，皆可透過「與我聯絡」留下需求由專人為您評估。</p>
+      </details>
+      <details>
+        <summary>中古車專區的里程、價格與車況如何確認？</summary>
+        <p>每筆中古車資訊皆會標示里程數與參考價格，實際車況檢視與賞車安排可透過「預約賞車」由專人與您確認。</p>
+      </details>
+      <details>
+        <summary>如果不確定該選哪一款車怎麼辦？</summary>
+        <p>只要告訴我們您的主要用途（如市區通勤、主管接送或載貨需求）與預算範圍，服務人員會協助推薦合適車型。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 底部行動呼籲 -->
+  <section class="cta">
+    <div>
+      <h2>正在尋找合適的車輛租賃或中古車源？</h2>
+      <p>歡迎留下聯絡資料，由順益租賃專人為您規劃。</p>
+    </div>
+    <a class="button light" href="contact.html">聯絡我們</a>
+  </section>
+</main>
+
+<footer>© 順益租賃股份有限公司 SHUNG YE LEASING CO., LTD.</footer>
+
+<script>
+  // 車型分類按鈕篩選互動
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const planCards = document.querySelectorAll("#plan-cards .plan-card");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const target = btn.dataset.filter;
+      planCards.forEach((card) => {
+        if (target === "all" || card.dataset.category === target) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+
+  // 未填照片時使用的玩具車示意圖
+  const toyPalette = [
+    ["休旅款", "#0284c7", "#e0f2fe"],
+    ["代步款", "#16a34a", "#dcfce7"],
+    ["商用款", "#d97706", "#fef3c7"]
+  ];
+
+  function makeToyCarSvg(label, bodyColor, roofColor) {
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+        <rect width="400" height="220" fill="#e2e8f0"/>
+        <rect x="0" y="168" width="400" height="52" fill="#cbd5e1"/>
+        <line x1="20" y1="194" x2="380" y2="194" stroke="#94a3b8" stroke-width="4" stroke-dasharray="14 10"/>
+        <path d="M85 152 L105 112 L155 106 L185 74 L272 74 L305 112 L330 120 L330 152 Z" fill="${bodyColor}" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M192 84 L264 84 L288 110 L168 110 Z" fill="${roofColor}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="115" cy="128" r="6" fill="#fef08a"/>
+        <circle cx="315" cy="128" r="7" fill="#fff"/>
+        <circle cx="135" cy="156" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="135" cy="156" r="11" fill="#e2e8f0"/>
+        <circle cx="285" cy="156" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="285" cy="156" r="11" fill="#e2e8f0"/>
+        <rect x="14" y="14" width="165" height="28" rx="6" fill="#0f172a" opacity="0.78"/>
+        <text x="24" y="33" fill="#ffffff" font-size="14" font-family="sans-serif">玩具車示意・${label}</text>
+      </svg>
+    `.trim();
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  function renderUsedCars(cars) {
+    const usedCarListEl = document.getElementById("used-car-list");
+    if (!usedCarListEl) return;
+
+    if (!Array.isArray(cars) || cars.length === 0) {
+      usedCarListEl.innerHTML = "<p>目前尚無上架中古車，請至 <code>cars.json</code> 新增車輛資料。</p>";
+      return;
+    }
+
+    usedCarListEl.innerHTML = cars.map((car, index) => {
+      const [defLabel, defBody, defRoof] = toyPalette[index % toyPalette.length];
+      const imgSrc = car.photo && car.photo.trim() !== ""
+        ? car.photo.trim()
+        : makeToyCarSvg(defLabel, defBody, defRoof);
+      const kmText = car.mileageKm !== undefined && car.mileageKm !== ""
+        ? `${Number(car.mileageKm).toLocaleString("zh-Hant-TW")} 公里`
+        : "里程洽詢";
+      const priceText = car.priceText || "價格電洽";
+      const badgeText = car.badge || `精選車源 #${String(index + 1).padStart(2, "0")}`;
+      const titleText = car.title || "未命名車款";
+      const descText = car.description || "";
+      const inquiryUrl = `contact.html?plan=${encodeURIComponent("中古車：" + titleText)}`;
+
+      return `
+        <article class="card used-car-card">
+          <div>
+            <span class="plan-badge">${badgeText}</span>
+            <img class="used-thumb" src="${imgSrc}" alt="${titleText} 照片">
+            <h3>${titleText}</h3>
+            <div class="used-meta">
+              <span class="used-mileage">里程：${kmText}</span>
+              <span class="used-price">${priceText}</span>
+            </div>
+            <p class="used-desc">${descText}</p>
+          </div>
+          <div class="plan-footer">
+            <a class="button" href="${inquiryUrl}">預約賞車洽詢</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // 從同目錄的 cars.json 載入車輛資料
+  fetch("cars.json?v=" + Date.now())
+    .then((res) => {
+      if (!res.ok) throw new Error("無法讀取 cars.json");
+      return res.json();
+    })
+    .then((data) => renderUsedCars(data))
+    .catch(() => renderUsedCars([]));
+</script>
+</body>
+</html>
